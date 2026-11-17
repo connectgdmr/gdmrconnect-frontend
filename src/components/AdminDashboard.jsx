@@ -71,6 +71,7 @@ const AdminLMS        = lazy(() => import("./AdminLMS"));
 const AdminPayroll    = lazy(() => import("./AdminPayroll"));
 const AdminCertificates = lazy(() => import("./AdminCertificates"));
 const WorkAndClients = lazy(() => import("./WorkAndClients"));
+const SalesActivity = lazy(() => import("./SalesActivity"));
 const JobsAndRecruitment = lazy(() => import("./JobsAndRecruitment"));
 
 // ============================================================================
@@ -1044,6 +1045,7 @@ export default function AdminDashboard({ token, api, user, setUser, onLogout }) 
       {view === "pms" && <ErrorBoundary label="PMS" resetKey={view}><div style={{ marginTop: 16 }}><PMSWorkspace token={token} api={api} user={user} scope="admin" assignablePool={employees} /></div></ErrorBoundary>}
 
       {/* 10-11. WORK BY TEAM + CLIENTS (one sidebar entry, two top tabs) */}
+      {view === "sales" && <ErrorBoundary label="Sales Activity" resetKey={view}><SalesActivity token={token} user={user} role="admin" /></ErrorBoundary>}
       {view === "work-clients" && <ErrorBoundary label="Work & Clients" resetKey={view}><WorkAndClients token={token} api={api} role="admin" /></ErrorBoundary>}
 
       {view === "chat" && <ErrorBoundary label="Messages" resetKey={view}><Chat token={token} api={api} user={user} /></ErrorBoundary>}

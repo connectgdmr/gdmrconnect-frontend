@@ -36,6 +36,7 @@ const AdminCareer             = lazy(() => import("./AdminCareer"));
 const ClientsWorkspace        = lazy(() => import("./ClientsWorkspace"));
 const AdminWorkByTeam         = lazy(() => import("./AdminWorkByTeam"));
 const WorkAndClients          = lazy(() => import("./WorkAndClients"));
+const SalesActivity            = lazy(() => import("./SalesActivity"));
 const AdminAssessment         = lazy(() => import("./AdminAssessment"));
 const AdminAttendanceSummary  = lazy(() => import("./AdminAttendanceSummary"));
 const PMSWorkspace            = lazy(() => import("./PMSWorkspace"));
@@ -2135,6 +2136,7 @@ export default function EmployeeDashboard({ token, api, user, setUser, onLogout,
       {view === "holidays" && <div style={{ marginTop: "16px" }}><HolidayCalendar token={token} api={api} /></div>}
       {view === "lms"     && <ErrorBoundary label="My Courses" resetKey={view}><EmployeeLMS token={token} /></ErrorBoundary>}
       {view === "career"  && <ErrorBoundary label="Career" resetKey={view}><EmployeeCareer token={token} user={user} /></ErrorBoundary>}
+      {view === "sales" && <ErrorBoundary label="Sales Activity" resetKey={view}><SalesActivity token={token} user={user} role="employee" /></ErrorBoundary>}
       {view === "work-clients" && <ErrorBoundary label="Work & Clients" resetKey={view}><WorkAndClients token={token} api={api} user={user} variant="personal" ownDepartments={Array.isArray(user?.department) ? user.department : (user?.department ? [user.department] : [])} /></ErrorBoundary>}
       {view === "payroll" && <ErrorBoundary label="Payroll" resetKey={view}><EmployeePayroll token={token} /></ErrorBoundary>}
 

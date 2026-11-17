@@ -9,7 +9,7 @@ import { IS_DEMO } from "../brand";
 import {
   TbLayoutDashboard, TbUsers, TbCalendarCheck, TbClock,
   TbChartPie, TbCalendar, TbSpeakerphone, TbShieldLock, TbDeviceLaptop,
-  TbHistory, TbChartLine,
+  TbHistory, TbChartLine, TbMapPin,
   TbLogout, TbBuilding, TbClipboardList, TbSchool, TbBriefcase, TbCurrencyDollar,
   TbChecklist, TbChartArea, TbMessageDots, TbCertificate
 } from "react-icons/tb";
@@ -33,6 +33,7 @@ const NAV_ITEMS = {
     { icon: <TbShieldLock />, label: "Grant Access", view: "grant-access" },
     { icon: <TbDeviceLaptop />, label: "Manage Assets", view: "assets" },
     { icon: <TbChecklist />, label: "Work & Clients", view: "work-clients" },
+    { icon: <TbMapPin />, label: "Sales Activity", view: "sales" },
     { icon: <TbClipboardList />, label: "Assessments", view: "assessment" },
     { icon: <TbSchool />, label: "LMS", view: "lms" },
     { icon: <TbBriefcase />, label: "Jobs & Recruitment", view: "jobs-recruitment" },
@@ -49,6 +50,7 @@ const NAV_ITEMS = {
     { icon: <TbChartLine />, label: "PMS", view: "pms" },
     { icon: <TbSpeakerphone />, label: "Announcements", view: "announcements" },
     { icon: <TbChecklist />, label: "Work & Clients", view: "work-clients" },
+    { icon: <TbMapPin />, label: "Sales Activity", view: "sales" },
     { icon: <TbDeviceLaptop />, label: "Team Assets", view: "team-assets" },
     { icon: <TbCalendar />, label: "Holidays", view: "holidays" },
     { icon: <TbSchool />, label: "My Courses", view: "lms" },
@@ -70,6 +72,7 @@ const NAV_ITEMS = {
     { icon: <TbShieldLock />, label: "Grant Access", view: "grant-access" },
     { icon: <TbDeviceLaptop />, label: "Manage Assets", view: "assets" },
     { icon: <TbChecklist />, label: "Work & Clients", view: "work-clients" },
+    { icon: <TbMapPin />, label: "Sales Activity", view: "sales" },
     { icon: <TbClipboardList />, label: "Assessments", view: "assessment" },
     { icon: <TbSchool />, label: "LMS", view: "lms" },
     { icon: <TbBriefcase />, label: "Jobs & Recruitment", view: "jobs-recruitment" },
@@ -83,6 +86,7 @@ const NAV_ITEMS = {
     { icon: <TbCalendarCheck />, label: "Leave", view: "leave" },
     { icon: <TbChartLine />, label: "Performance", view: "pms" },
     { icon: <TbChartArea />, label: "Work & Clients", view: "work-clients" },
+    { icon: <TbMapPin />, label: "Sales Activity", view: "sales" },
     { icon: <TbSpeakerphone />, label: "Announcements", view: "announcements" },
     { icon: <TbDeviceLaptop />, label: "Request Asset", view: "assets" },
     { icon: <TbCalendar />, label: "Holidays", view: "holidays" },

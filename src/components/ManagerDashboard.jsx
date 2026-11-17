@@ -16,6 +16,7 @@ const Chat            = lazy(() => import("./Chat"));
 const AdminWorkByTeam = lazy(() => import("./AdminWorkByTeam"));
 const ClientsWorkspace = lazy(() => import("./ClientsWorkspace"));
 const WorkAndClients = lazy(() => import("./WorkAndClients"));
+const SalesActivity = lazy(() => import("./SalesActivity"));
 const AdminATS        = lazy(() => import("./AdminATS"));
 const JobsAndRecruitment = lazy(() => import("./JobsAndRecruitment"));
 import ErrorBoundary from "./ErrorBoundary";
@@ -2399,6 +2400,7 @@ export default function ManagerDashboard({ token, api, user, setUser, onLogout, 
       {view === "holidays" && <div style={{ marginTop: "16px" }}><HolidayCalendar token={token} api={api} /></div>}
       {view === "chat"    && <ErrorBoundary label="Messages" resetKey={view}><Chat token={token} api={api} user={user} /></ErrorBoundary>}
       {view === "lms"     && <ErrorBoundary label="LMS" resetKey={view}><Suspense fallback={<div />}><ManagerLMS token={token} user={user} myEmployees={teamMembers} /></Suspense></ErrorBoundary>}
+      {view === "sales" && <ErrorBoundary label="Sales Activity" resetKey={view}><SalesActivity token={token} user={user} role="manager" /></ErrorBoundary>}
       {view === "work-clients"   && <ErrorBoundary label="Work & Clients" resetKey={view}><WorkAndClients token={token} api={api} role="manager" ownDepartments={Array.isArray(user?.department) ? user.department : (user?.department ? [user.department] : [])} /></ErrorBoundary>}
       {view === "jobs-recruitment" && <ErrorBoundary label="Jobs & Recruitment" resetKey={view}><JobsAndRecruitment token={token} user={user} role="manager" variant="manager" /></ErrorBoundary>}
       {view === "payroll" && <ErrorBoundary label="Payroll" resetKey={view}>
