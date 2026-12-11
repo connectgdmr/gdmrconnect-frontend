@@ -13,6 +13,9 @@ const fmtDay = (iso) => {
   return isNaN(d) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 };
 const fmtTime = (iso) => (iso ? new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "");
+const FILE_BASE = { service: "Relieving_Service_Certificate", contract: "Relieving_Service_Certificate_Contract", intern: "Internship_Certificate" };
+const TYPE_LABEL = { service: "Permanent employee", contract: "Contractual employee", intern: "Intern" };
+const TYPE_TITLE = { service: "Relieving cum Service Certificate", contract: "Relieving cum Service Certificate", intern: "Certificate of Internship" };
 const ACTION_LABEL = { generated: "Generated", reissued: "Issued as replacement", superseded: "Replaced by a newer certificate", revoked: "Revoked", downloaded: "PDF downloaded" };
 
 export default function AdminCertificates({ token }) {
@@ -44,7 +47,7 @@ export default function AdminCertificates({ token }) {
       const r = await fetch(`${BASE}/admin/certificates/${c._id}/pdf`, { headers: { Authorization: `Bearer ${token}` } });
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || "Could not download the PDF.");
       const url = URL.createObjectURL(await r.blob());
-      const a = Object.assign(document.createElement("a"), { href: url, download: `Relieving_Service_Certificate_${c.reference_no}.pdf` });
+      const a = Object.assign(document.createElement("a"), { href: url, download: `${FILE_BASE[c.cert_type] || FILE_BASE.service}_${c.reference_no}.pdf` });
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
     } catch (e) { flash(e.message, "err"); }
   }
@@ -61,8 +64,8 @@ export default function AdminCertificates({ token }) {
     <div style={{ marginTop: 16 }}>
       <div className="card" style={{ marginBottom: 16, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
         <div>
-          <h3 style={{ margin: 0, color: "var(--brand)", display: "flex", alignItems: "center", gap: 8 }}><TbCertificate /> Relieving cum Service Certificates</h3>
-          <p className="small" style={{ margin: "4px 0 0" }}>Issue the approved Relieving cum Service Certificate with a QR code that anyone can scan to verify it. Dates and designation come from the employee's HRIS record.</p>
+          <h3 style={{ margin: 0, color: "var(--brand)", display: "flex", alignItems: "center", gap: 8 }}><TbCertificate /> Certificates</h3>
+          <p className="small" style={{ margin: "4px 0 0" }}>Relieving cum Service (permanent and contractual employees) and Internship certificates, each with a QR code that anyone can scan to verify it. The template is chosen from the person's employment type; dates and designation come from their HRIS record.</p>
         </div>
         <button className="btn" onClick={() => setModal({ kind: "generate" })} style={{ display: "flex", alignItems: "center", gap: 6 }}><TbPlus size={13} /> Generate certificate</button>
       </div>
@@ -93,7 +96,7 @@ export default function AdminCertificates({ token }) {
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead>
               <tr style={{ background: "#f8fafc", textAlign: "left", color: "#475569" }}>
-                {["Reference", "Employee", "Service period", "Issued", "Status", "Verified", "Actions"].map(h => <th key={h} style={{ padding: "11px 14px", fontWeight: 700, whiteSpace: "nowrap" }}>{h}</th>)}
+                {["Reference", "Employee", "Type", "Service period", "Issued", "Status", "Verified", "Actions"].map(h => <th key={h} style={{ padding: "11px 14px", fontWeight: 700, whiteSpace: "nowrap" }}>{h}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -103,6 +106,7 @@ export default function AdminCertificates({ token }) {
                   <tr key={c._id} style={{ borderTop: "1px solid #eef2f6" }}>
                     <td style={{ padding: "11px 14px", fontWeight: 700, whiteSpace: "nowrap" }}>{c.reference_no}{c.replaces && <div style={{ fontWeight: 500, fontSize: 11, color: "#94a3b8" }}>replaces {c.replaces}</div>}{c.superseded_by && <div style={{ fontWeight: 500, fontSize: 11, color: "#94a3b8" }}>replaced by {c.superseded_by}</div>}</td>
                     <td style={{ padding: "11px 14px" }}><div style={{ fontWeight: 600 }}>{c.employee_name}</div><div style={{ fontSize: 11.5, color: "#94a3b8" }}>{c.employee_code} · {c.designation}</div></td>
+                    <td style={{ padding: "11px 14px", whiteSpace: "nowrap", color: "#475569", fontSize: 12.5 }}>{TYPE_LABEL[c.cert_type] || TYPE_LABEL.service}</td>
                     <td style={{ padding: "11px 14px", whiteSpace: "nowrap", color: "#475569" }}>{fmtDay(c.date_of_joining)} → {fmtDay(c.last_working_date)}</td>
                     <td style={{ padding: "11px 14px", whiteSpace: "nowrap", color: "#475569" }}>{fmtDay(c.issue_date)}<div style={{ fontSize: 11, color: "#94a3b8" }}>by {c.issued_by_name || "—"}</div></td>
                     <td style={{ padding: "11px 14px" }}><span style={{ fontSize: 11.5, fontWeight: 700, color: st.color, background: st.bg, padding: "3px 10px", borderRadius: 12 }}>{st.label}</span></td>
@@ -196,7 +200,7 @@ function GenerateModal({ call, onClose, onDone, busy, setBusy }) {
   return (
     <Overlay onClose={onClose}>
       <form onSubmit={submit}>
-        <ModalHead title="Generate Relieving cum Service Certificate" onClose={onClose} />
+        <ModalHead title="Generate certificate" onClose={onClose} />
         <label style={lbl}>Employee *</label>
         <select className="modern-input" value={empId} onChange={e => setEmpId(e.target.value)} style={{ margin: 0 }} disabled={!people}>
           <option value="">{people ? (people.length ? "— Select employee —" : "No employees with a recorded last working day") : "Loading…"}</option>
@@ -215,7 +219,7 @@ function GenerateModal({ call, onClose, onDone, busy, setBusy }) {
         {emp && (
           <div style={{ marginTop: 12, border: "1px solid #e2e8f0", borderRadius: 10, padding: "10px 14px", background: "#f8fafc", fontSize: 13 }}>
             <div style={{ fontSize: 11, fontWeight: 700, color: "#94a3b8", textTransform: "uppercase", letterSpacing: 0.4, marginBottom: 6 }}>From the HRIS record (read-only)</div>
-            {[["Name", emp.employee_name], ["Employee ID", emp.employee_code || "—"], ["Designation", emp.designation], ["Department", emp.department || "—"],
+            {[["Certificate", `${TYPE_TITLE[emp.cert_type] || TYPE_TITLE.service} — ${TYPE_LABEL[emp.cert_type] || TYPE_LABEL.service}`], ["Name", emp.employee_name], ["Employee ID", emp.employee_code || "—"], ["Designation", emp.designation], ["Department", emp.department || "—"],
               ["Date of joining", fmtDay(emp.date_of_joining)], ["Last working date", fmtDay(emp.last_working_date)]].map(([k, v]) => (
               <div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "3px 0" }}><span style={{ color: "#64748b" }}>{k}</span><b>{v}</b></div>
             ))}
@@ -223,7 +227,7 @@ function GenerateModal({ call, onClose, onDone, busy, setBusy }) {
           </div>
         )}
 
-        <div style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: 12, marginTop: 14 }}>
+        <div style={{ display: "grid", gridTemplateColumns: emp?.cert_type === "intern" ? "110px" : "110px 1fr", gap: 12, marginTop: 14 }}>
           <div>
             <label style={lbl}>Title *</label>
             <select className="modern-input" value={sal} onChange={e => setSal(e.target.value)} style={{ margin: 0 }}>
@@ -231,10 +235,10 @@ function GenerateModal({ call, onClose, onDone, busy, setBusy }) {
               {salutations.map(s => <option key={s} value={s}>{s}</option>)}
             </select>
           </div>
-          <div>
+          {emp?.cert_type !== "intern" && <div>
             <label style={lbl}>Posted at <span style={{ fontWeight: 500, color: "#94a3b8" }}>(shown as “posted at our …”; clear to leave out)</span></label>
             <input className="modern-input" value={posted} onChange={e => setPosted(e.target.value)} placeholder="e.g. Thiruvananthapuram office (Remote)" maxLength={80} style={{ margin: 0 }} />
-          </div>
+          </div>}
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 12 }}>
