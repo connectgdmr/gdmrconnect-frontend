@@ -75,9 +75,10 @@ export default function CertificateVerify({ certToken }) {
                 {row("Certificate code", data.reference_no)}
                 {data.status === "verified" && <>
                   {row("Name", data.employee_name)}
-                  {row("Designation", data.designation)}
-                  {row("Date of joining", fmtDate(data.date_of_joining))}
-                  {row("Last working date", fmtDate(data.last_working_date))}
+                  {data.employment_type && row("Employment type", data.employment_type)}
+                  {row(data.cert_type === "intern" ? "Role" : "Designation", data.designation)}
+                  {row(data.cert_type === "intern" ? "Internship start" : "Date of joining", fmtDate(data.date_of_joining))}
+                  {row(data.cert_type === "intern" ? "Internship end" : "Last working date", fmtDate(data.last_working_date))}
                 </>}
                 {row("Date of issue", fmtDate(data.issue_date))}
                 {data.status_date && row(data.status === "revoked" ? "Revoked on" : "Replaced on", fmtDate(data.status_date))}
