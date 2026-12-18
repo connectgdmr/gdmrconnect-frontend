@@ -7,7 +7,7 @@ import { IS_DEMO } from "../brand";
 // ============================================================================
 const Chat                   = lazy(() => import("./Chat"));
 const EmployeeForm           = lazy(() => import("./EmployeeForm"));
-const HrisWorkforce          = lazy(() => import("./hris/HrisWorkforce"));      // aieque demo only (see IS_DEMO)
+const HrisWorkforce          = lazy(() => import("./hris/HrisWorkforce"));      // demo demo only (see IS_DEMO)
 const HrisAttention          = lazy(() => import("./hris/HrisAttention"));
 const EmployeeList           = lazy(() => import("./EmployeeList"));
 const RegisterAdmin          = lazy(() => import("./RegisterAdmin"));

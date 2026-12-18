@@ -90,7 +90,7 @@ export default function SettingsModal({ token, api, onClose, showEmailCheck = fa
 
           <div style={{ marginTop: 14, marginBottom: 4, fontSize: 12.5, fontWeight: 600, color: "var(--slate-600)" }}>Accent Color</div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            {ACCENTS.map(({ key, label, swatch }) => (
+            {ACCENTS.filter(a => a.key !== "demo").map(({ key, label, swatch }) => (
               <button
                 key={key} type="button" title={label} onClick={() => setAccent(key)}
                 style={{

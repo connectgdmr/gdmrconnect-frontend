@@ -2,31 +2,31 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'node:path'
 
-// Sales-demo build: set VITE_BRAND=aieque (and VITE_API_URL=<demo backend>/api) on the demo Vercel project.
+// Sales-demo build: set VITE_BRAND=demo (and VITE_API_URL=<demo backend>/api) on the demo Vercel project.
 // Normal builds leave VITE_BRAND unset and none of the demo swaps below are applied.
-const DEMO = process.env.VITE_BRAND === 'aieque'
+const DEMO = process.env.VITE_BRAND === 'demo'
 const DEMO_API = process.env.VITE_API_URL || ''
 const DEMO_BASE = DEMO_API.replace(/\/api\/?$/, '')
 
-function aiequeBrand() {
+function demoBrand() {
   return {
-    name: 'aieque-brand',
+    name: 'demo-brand',
     enforce: 'pre',
     transform(code, id) {
       if (!/[\/]src[\/].*\.(jsx?|css)$/.test(id)) return null
       let out = code
       // names (order matters: longest first). The logo file name is protected, the logo itself is swapped by the alias below.
       const swaps = [
-        ['GDMR Connect HRMS', 'aieque HRIS'],
-        ['GDMR CONNECT', 'AIEQUE HRIS'],
-        ['GDMR Connect', 'aieque HRIS'],
-        ['GDMR FOUNDATION', 'AIEQUE TRADEMARK SERVICES'],
-        ['GDMR Foundation', 'aieque Trademark Services'],
-        ['GDMR-001, GDMR-002', 'AIQ-001, AIQ-002'],
-        ['alt="GDMR"', 'alt="aieque"'],
-        ['GDMR Logo', 'aieque logo'],
-        ["GDMR's AI assistant", "aieque's AI assistant"],
-        ['application with GDMR.', 'application with aieque.'],
+        ['GDMR Connect HRMS', 'Demo HRMS'],
+        ['GDMR CONNECT', 'DEMO HRMS'],
+        ['GDMR Connect', 'Demo HRMS'],
+        ['GDMR FOUNDATION', 'DEMO COMPANY'],
+        ['GDMR Foundation', 'Demo Company'],
+        ['GDMR-001, GDMR-002', 'DEM-001, DEM-002'],
+        ['alt="GDMR"', 'alt="demo"'],
+        ['GDMR Logo', 'demo logo'],
+        ["GDMR's AI assistant", "the AI assistant"],
+        ['application with GDMR.', 'application with demo.'],
         ['Your Complete Business Suite', ''],
         ['₹', 'AED '],
       ]
@@ -38,25 +38,25 @@ function aiequeBrand() {
     },
     transformIndexHtml(html) {
       return html
-        .replace('GDMR - ERP', 'aieque HRIS')
-        .replace('GDMR Connect', 'aieque HRIS')
-        .replace('/src/assets/GDMR-LOGO-unit.png', '/src/assets/brands/aieque-logo.png')
+        .replace('GDMR - ERP', 'Demo HRMS')
+        .replace('GDMR Connect', 'Demo HRMS')
+        .replace('/src/assets/GDMR-LOGO-unit.png', '/src/assets/brands/demo-logo.png')
     },
   }
 }
 
 export default defineConfig({
-  plugins: [react(), ...(DEMO ? [aiequeBrand()] : [])],
+  plugins: [react(), ...(DEMO ? [demoBrand()] : [])],
   resolve: {
     alias: DEMO
-      ? [{ find: /^.*\/assets\/GDMR-LOGO-unit\.png$/, replacement: path.resolve(process.cwd(), 'src/assets/brands/aieque-logo.png') }]
+      ? [{ find: /^.*\/assets\/GDMR-LOGO-unit\.png$/, replacement: path.resolve(process.cwd(), 'src/assets/brands/demo-logo.png') }]
       : [],
   },
   define: {
     // Production: force the API through Cloudflare — overrides any Vercel dashboard env var.
     // Demo build: use the demo backend given in VITE_API_URL.
     'import.meta.env.VITE_API_URL': JSON.stringify(DEMO ? DEMO_API : 'https://api.gdmrconnect.com/api'),
-    'import.meta.env.VITE_BRAND': JSON.stringify(DEMO ? 'aieque' : ''),
+    'import.meta.env.VITE_BRAND': JSON.stringify(DEMO ? 'demo' : ''),
   },
   build: {
     rollupOptions: {

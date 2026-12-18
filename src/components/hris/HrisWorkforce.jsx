@@ -105,7 +105,7 @@ function Bulk({ call, onImported }) {
   const input = useRef(null);
   async function template() {
     const r = await call("/hris/import/template");
-    if (r.ok) downloadBlob("aieque-employee-import-template.xlsx", await r.res.blob()); else setMsg("Could not download the template.");
+    if (r.ok) downloadBlob("employee-import-template.xlsx", await r.res.blob()); else setMsg("Could not download the template.");
   }
   async function send(commit) {
     if (!file) return setMsg("Choose the filled-in Excel file first.");

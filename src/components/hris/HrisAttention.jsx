@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { TbFileAlert, TbHourglassEmpty, TbContract, TbCake, TbConfetti } from "react-icons/tb";
 import { useApi, fmtDate } from "./util";
 
-// Extra rows for "Needs Your Attention" on the dashboard (aieque demo): document expiries, probation ends, contracts due,
+// Extra rows for "Needs Your Attention" on the dashboard (demo demo): document expiries, probation ends, contracts due,
 // plus birthdays and work anniversaries. Clicking a tile opens Workforce > Documents & expiry.
 export default function HrisAttention({ token, onOpen, isHr }) {
   const { call } = useApi(token);

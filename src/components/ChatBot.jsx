@@ -133,7 +133,7 @@ function detectLangFromText(text) {
 }
 
 export default function ChatBot(props) {
-  return IS_DEMO ? null : <ChatBotInner {...props} />;     // no AI assistant bubble in the aieque demo
+  return IS_DEMO ? null : <ChatBotInner {...props} />;     // no AI assistant bubble in the demo demo
 }
 
 function ChatBotInner({ user, role = "employee", onNavigate, token, api }) {
