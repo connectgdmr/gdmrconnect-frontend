@@ -4,7 +4,7 @@ import path from 'node:path'
 
 // Sales-demo build: set VITE_BRAND=demo (and VITE_API_URL=<demo backend>/api) on the demo Vercel project.
 // Normal builds leave VITE_BRAND unset and none of the demo swaps below are applied.
-const DEMO = process.env.VITE_BRAND === 'demo'
+const DEMO = ['demo', 'aieque'].includes(process.env.VITE_BRAND)   // 'aieque' = the value an already-set-up demo project may still have
 const DEMO_API = process.env.VITE_API_URL || ''
 const DEMO_BASE = DEMO_API.replace(/\/api\/?$/, '')
 
